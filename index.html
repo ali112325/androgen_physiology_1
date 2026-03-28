@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفيزيولوجيا 1 - Androgen Team</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap');
+:root{
+--n1:#050b18;--n2:#0a1628;--n3:#0f1f3a;--n4:#162a4a;--n5:#1c3560;--n6:#244070;--n7:#2c4d82;
+--g1:#6b4f0a;--g2:#8b6914;--g3:#b8860b;--g4:#c9a227;--g5:#d4af37;--g6:#e8c84a;--g7:#f0d55a;--g8:#f5e6a3;
+--cream:#faf8f0;--white:#fff;--tl:#e8e6e0;--tm:#a0a8b8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:var(--n1);color:var(--tl);overflow-x:hidden}
+#stars-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.progress-bar{position:fixed;top:0;right:0;width:4px;height:0;background:linear-gradient(180deg,var(--g4),var(--g6));z-index:9999;border-radius:0 0 0 2px;transition:height .1s}
+.sec{position:relative;z-index:1;padding:50px 20px}
+.sec:nth-child(odd){background:linear-gradient(180deg,var(--n1) 0%,var(--n3) 50%,var(--n1) 100%)}
+.sec:nth-child(even){background:linear-gradient(180deg,var(--n3) 0%,var(--n5) 50%,var(--n3) 100%)}
+.sec:nth-child(3n){background:linear-gradient(180deg,var(--n2) 0%,var(--n4) 40%,var(--n6) 70%,var(--n4) 100%)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--n1) 0%,var(--n3) 40%,var(--n4) 70%,var(--n1) 100%)!important;padding:40px 20px;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--g4),var(--g5),var(--g4),transparent)}
+.hero-content{max-width:850px;position:relative;z-index:2}
+.hero-logo{width:220px;height:auto;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 20px rgba(201,162,39,.3));border-radius:15px;background:rgba(255,255,255,.05);padding:10px}
+.hero-team{font-family:'Amiri',serif;font-size:42px;font-weight:700;background:linear-gradient(180deg,var(--g5),var(--g1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:3px;filter:drop-shadow(0 4px 8px rgba(201,162,39,.3))}
+.hero-badge{display:inline-flex;align-items:center;gap:12px;padding:10px 28px;background:linear-gradient(135deg,rgba(201,162,39,.15),rgba(201,162,39,.05));border:1px solid rgba(201,162,39,.3);border-radius:50px;margin-bottom:25px;font-size:14px;color:var(--g5);letter-spacing:2px}
+.hero-badge .dot{width:8px;height:8px;background:var(--g4);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.hero-num{font-size:90px;font-weight:900;background:linear-gradient(180deg,var(--g5),var(--g1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px;filter:drop-shadow(0 4px 8px rgba(201,162,39,.3))}
+.hero h1{font-family:'Amiri',serif;font-size:48px;font-weight:700;color:var(--white);margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero .sub{font-size:22px;color:var(--g5);margin-bottom:8px;font-weight:500}
+.hero .edited{font-size:18px;color:var(--g6);margin-bottom:20px;font-style:italic;letter-spacing:1px}
+.hero .yr{display:inline-block;padding:8px 25px;border:2px solid var(--g4);border-radius:30px;color:var(--g4);font-size:18px;font-weight:700;letter-spacing:3px;margin-bottom:30px}
+.hero-welcome{background:linear-gradient(135deg,rgba(201,162,39,.1),rgba(201,162,39,.02));border:1px solid rgba(201,162,39,.2);border-radius:18px;padding:25px 30px;margin-top:15px;backdrop-filter:blur(10px)}
+.hero-welcome h3{font-family:'Amiri',serif;font-size:26px;color:var(--g5);margin-bottom:10px}
+.hero-welcome p{font-size:15px;color:var(--tl);line-height:1.9;opacity:.9}
+
+/* ORNAMENT */
+.orn{text-align:center;padding:25px 0;position:relative;z-index:1}
+.orn-line{display:flex;align-items:center;justify-content:center;gap:15px;max-width:350px;margin:0 auto}
+.orn-line::before,.orn-line::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g4),transparent)}
+.orn-dia{width:10px;height:10px;background:var(--g4);transform:rotate(45deg);flex-shrink:0}
+
+/* SECTION TITLE */
+.stitle{font-family:'Amiri',serif;font-size:36px;text-align:center;color:var(--g5);margin-bottom:35px;position:relative}
+.stitle::after{content:'';display:block;width:70px;height:3px;background:linear-gradient(90deg,var(--g1),var(--g5),var(--g1));margin:12px auto 0;border-radius:2px}
+
+/* TOC */
+.toc-wrap{max-width:780px;margin:0 auto}
+.toc{width:100%;border-collapse:separate;border-spacing:0 7px}
+.toc thead th{padding:14px 18px;background:linear-gradient(135deg,var(--g4),var(--g1));color:var(--n1);font-weight:700;font-size:15px}
+.toc thead th:first-child{border-radius:0 10px 10px 0}
+.toc thead th:last-child{border-radius:10px 0 0 10px}
+.toc tbody tr{transition:all .3s;cursor:pointer}
+.toc tbody tr:hover{transform:translateX(-4px)}
+.toc tbody td{padding:13px 18px;background:rgba(201,162,39,.05);border-top:1px solid rgba(201,162,39,.1);border-bottom:1px solid rgba(201,162,39,.1);font-size:14px;color:var(--tl)}
+.toc tbody td:first-child{border-right:3px solid var(--g4);border-radius:0 8px 8px 0}
+.toc tbody td:last-child{border-radius:8px 0 0 8px;text-align:center;color:var(--g4);font-weight:700;font-size:17px;width:70px}
+.toc tbody tr:hover td{background:rgba(201,162,39,.1)}
+
+/* CONTENT */
+.carea{max-width:950px;margin:0 auto;position:relative;z-index:1}
+
+/* CARD */
+.card{background:linear-gradient(135deg,var(--n3),var(--n4));border:1px solid rgba(201,162,39,.15);border-radius:18px;margin-bottom:12px;overflow:hidden;transition:all .4s;position:relative}
+.card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,var(--g4),var(--g1),var(--g4));border-radius:0 4px 4px 0}
+.card:hover{border-color:rgba(201,162,39,.3);box-shadow:0 8px 30px rgba(201,162,39,.1)}
+.card-h{padding:22px 28px 22px 22px}
+.card-t{font-family:'Amiri',serif;font-size:26px;color:var(--g5);display:flex;align-items:center;gap:12px}
+.card-t .ic{width:38px;height:38px;background:linear-gradient(135deg,var(--g4),var(--g1));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--n1);flex-shrink:0}
+.card-b{padding:0 28px 22px 22px}
+.card-b p,.card-b li{font-size:15px;line-height:2;color:var(--tl);opacity:.92}
+.card-b ul,.card-b ol{padding-right:18px;margin:8px 0}
+.card-b li{margin-bottom:6px}
+.card-b li::marker{color:var(--g4)}
+.card-b strong,.card-b b{color:var(--g5)}
+
+/* EXPAND BTN */
+.ebtn{display:flex;align-items:center;justify-content:center;margin:0 auto 20px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--g4),var(--g1));border:3px solid var(--g5);color:var(--n1);font-size:30px;font-weight:900;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 18px rgba(201,162,39,.35);user-select:none;position:relative;z-index:2;line-height:1}
+.ebtn:hover{transform:scale(1.15);box-shadow:0 6px 28px rgba(201,162,39,.5)}
+.ebtn.active{transform:rotate(45deg);background:linear-gradient(135deg,var(--g1),#4a3508)}
+.exc{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
+.exc.show{max-height:8000px;opacity:1}
+
+/* INFO BOX */
+.ibox{background:linear-gradient(135deg,rgba(201,162,39,.08),rgba(201,162,39,.02));border:1px solid rgba(201,162,39,.2);border-radius:14px;padding:18px 22px;margin:12px 0}
+.ibox.hl{border-right:4px solid var(--g4);background:linear-gradient(135deg,rgba(201,162,39,.12),rgba(201,162,39,.03))}
+.ibox.imp{border-right:4px solid #c0392b;background:linear-gradient(135deg,rgba(192,57,43,.08),rgba(192,57,43,.02))}
+.ibox-t{font-weight:700;color:var(--g4);font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+
+/* TABLE */
+.dtw{overflow-x:auto;margin:18px 0;border-radius:14px;border:1px solid rgba(201,162,39,.2)}
+.dt{width:100%;border-collapse:collapse;min-width:500px}
+.dt thead th{padding:13px 15px;background:linear-gradient(135deg,var(--n5),var(--n4));color:var(--g4);font-weight:700;font-size:13px;border-bottom:2px solid var(--g4);text-align:center}
+.dt tbody td{padding:11px 15px;border-bottom:1px solid rgba(201,162,39,.08);font-size:13px;text-align:center;color:var(--tl)}
+.dt tbody tr:nth-child(even){background:rgba(201,162,39,.03)}
+.dt tbody tr:hover{background:rgba(201,162,39,.08)}
+
+/* GRID */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.citem{background:rgba(201,162,39,.05);border:1px solid rgba(201,162,39,.15);border-radius:12px;padding:18px;text-align:center}
+.citem h4{color:var(--g4);font-size:17px;margin-bottom:8px}
+.citem p{font-size:13px;line-height:1.8}
+
+/* SYSTEMS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.scard{background:linear-gradient(135deg,rgba(201,162,39,.06),rgba(201,162,39,.02));border:1px solid rgba(201,162,39,.15);border-radius:12px;padding:16px;transition:all .3s}
+.scard:hover{border-color:var(--g4);transform:translateY(-3px);box-shadow:0 8px 22px rgba(201,162,39,.15)}
+.scard h4{color:var(--g4);font-size:15px;margin-bottom:6px}
+.scard h4::before{content:'◆ ';font-size:9px}
+.scard p{font-size:13px;line-height:1.7;opacity:.85}
+
+/* NESTED */
+.ninfo{margin:10px 0;padding:14px 18px;background:rgba(201,162,39,.04);border-radius:10px;border-right:3px solid var(--g4)}
+.ninfo h5{color:var(--g4);margin-bottom:7px;font-size:15px}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.fstep{background:linear-gradient(135deg,var(--n5),var(--n4));border:1px solid rgba(201,162,39,.25);border-radius:12px;padding:14px 22px;text-align:center;min-width:280px;max-width:480px;color:var(--tl);font-size:14px}
+.farr{width:2px;height:22px;background:var(--g4);position:relative}
+.farr::after{content:'▼';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);color:var(--g4);font-size:9px}
+
+/* SCROLL TOP */
+.sctop{position:fixed;bottom:25px;left:25px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--g4),var(--g1));color:var(--n1);border:none;cursor:pointer;font-size:20px;display:none;align-items:center;justify-content:center;z-index:999;box-shadow:0 4px 18px rgba(201,162,39,.4);transition:all .3s}
+.sctop:hover{transform:translateY(-3px)}
+.sctop.vis{display:flex}
+
+/* WATERMARK */
+.watermark{position:fixed;bottom:15px;right:15px;z-index:998;font-size:11px;color:rgba(201,162,39,.25);letter-spacing:1px;font-weight:700;text-align:right;pointer-events:none}
+
+@media(max-width:768px){
+.hero h1{font-size:32px}.hero-num{font-size:55px}.hero-team{font-size:30px}.stitle{font-size:28px}.card-t{font-size:20px}
+.cgrid{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr}.fstep{min-width:unset;width:90%}
+.card-h{padding:18px}.card-b{padding:0 18px 18px}.hero-logo{width:160px}
+.cgrid[style*="1fr 1fr 1fr"]{grid-template-columns:1fr!important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="pbar"></div>
+<canvas id="stars-canvas"></canvas>
+<div class="watermark">Androgen Team</div>
+
+<!-- ======== HERO ======== -->
+<section class="sec hero">
+<div class="hero-content">
+<!-- LOGO -->
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgMzAwIDI1MCI+CiAgPHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wMykiIHJ4PSIxNSIvPgogIDwhLS0gSGV4YWdvbnMgZm9yIHN0ZXJvaWQgc3RydWN0dXJlIC0tPgogIDxnIHN0cm9rZT0iI2Q0YWYzNyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjciPgogICAgPCEtLSBSaW5nIEEgLS0+CiAgICA8cG9seWdvbiBwb2ludHM9IjYwLDE4MCA5MCwxNjAgMTIwLDE4MCAxMjAsMjEwIDkwLDIzMCA2MCwyMTAiLz4KICAgIDwhLS0gUmluZyBCIC0tPgogICAgPHBvbHlnb24gcG9pbnRzPSIxMjAsMTgwIDE1MCwxNjAgMTgwLDE4MCAxODAsMjEwIDE1MCwyMzAgMTIwLDIxMCIvPgogICAgPCEtLSBSaW5nIEMgLS0+CiAgICA8cG9seWdvbiBwb2ludHM9IjEyMCwxMjAgMTUwLDEwMCAxODAsMTIwIDE4MCwxNTAgMTUwLDE3MCAxMjAsMTUwIi8+CiAgICA8IS0tIFJpbmcgRCAocGVudGFnb24pIC0tPgogICAgPHBvbHlnb24gcG9pbnRzPSIxODAsMTIwIDIxMCwxMTAgMjMwLDEzNSAyMjAsMTYwIDE4MCwxNTAiLz4KICA8L2c+CiAgPCEtLSBNZXRoeWwgZ3JvdXBzIC0tPgogIDxsaW5lIHgxPSIyMjAiIHkxPSIxNjAiIHgyPSIyMjAiIHkyPSIxMzUiIHN0cm9rZT0iI2Q0YWYzNyIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz4KICA8bGluZSB4MT0iMTIwIiB5MT0iMTUwIiB4Mj0iMTIwIiB5Mj0iMTIwIiBzdHJva2U9IiNkNGFmMzciIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC43Ii8+CiAgPCEtLSBIIGxhYmVscyAtLT4KICA8dGV4dCB4PSIxNDUiIHk9IjE1NSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2Q0YWYzNyIgb3BhY2l0eT0iMC42IiBmb250LXdlaWdodD0iYm9sZCI+SDwvdGV4dD4KICA8dGV4dCB4PSIxOTUiIHk9IjE0NSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2Q0YWYzNyIgb3BhY2l0eT0iMC42IiBmb250LXdlaWdodD0iYm9sZCI+SDwvdGV4dD4KICA8IS0tIEFORFJPR0VOIC0tPgogIDx0ZXh0IHg9IjE1MCIgeT0iNDAiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNkNGFmMzciIGZvbnQtd2VpZ2h0PSI5MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIG9wYWNpdHk9IjAuOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5BTkRSTzwvdGV4dD4KICA8dGV4dCB4PSIxNTAiIHk9IjcwIiBmb250LXNpemU9IjMyIiBmaWxsPSIjYzAzOTJiIiBmb250LXdlaWdodD0iOTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBvcGFjaXR5PSIwLjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+R0VOPC90ZXh0PgogIDx0ZXh0IHg9IjIzMCIgeT0iMjAwIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZDRhZjM3IiBmb250LXdlaWdodD0iOTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBvcGFjaXR5PSIwLjQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+TUVEPC90ZXh0PgogIDx0ZXh0IHg9IjIzMCIgeT0iMjMwIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZDRhZjM3IiBmb250LXdlaWdodD0iOTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBvcGFjaXR5PSIwLjQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+VEVBTSA8L3RleHQ+Cjwvc3ZnPg==" alt="Androgen Team Logo" class="hero-logo">
+
+<div class="hero-team">ANDROGEN TEAM</div>
+<div class="hero-badge"><span class="dot"></span><span>كلية الطب البشري — السنة الثانية</span></div>
+<div class="hero-num">01</div>
+<h1>مدخل إلى الفيزيولوجيا</h1>
+<p class="sub">الفيزيولوجيا 1 — نظري</p>
+<p class="edited">Edited by Dr. Ali Maihoub</p>
+<div class="yr">2025 / 2026</div>
+<div class="hero-welcome">
+<h3>مرحباً أصدقائي</h3>
+<p>نقدم لكم المحاضرة الأولى في مادة الفيزيولوجيا 1 تتضمن المحاضرة الأساسية مع الشرح ومجموعة من التوضيحات والأفكار الهامة، هذا العمل طالبي بحت.</p>
+<p>بالتوفيق يا حلوين 💛</p>
+</div>
+</div>
+</section>
+
+<!-- ======== TOC ======== -->
+<section class="sec">
+<div class="toc-wrap">
+<h2 class="stitle">فهرس المحتويات</h2>
+<table class="toc">
+<thead><tr><th>العنوان</th><th>رقم الصفحة</th></tr></thead>
+<tbody>
+<tr><td>تعريف الفيزيولوجيا</td><td>2</td></tr>
+<tr><td>مستويات التعضي والتكامل الوظيفي</td><td>4</td></tr>
+<tr><td>علاقة الفيزيولوجيا بالعلوم الأخرى</td><td>8</td></tr>
+<tr><td>الخلية كوحدة حية في الجسم</td><td>9</td></tr>
+<tr><td>السائل خارج الخلوي ومفهوم البيئة الداخلية</td><td>11</td></tr>
+<tr><td>الاستتباب</td><td>14</td></tr>
+<tr><td>أجهزة التحكم في الجسم</td><td>18</td></tr>
+<tr><td>خواص أجهزة التحكم ودارات التلقيم الراجع السلبي والإيجابي</td><td>20</td></tr>
+<tr><td>الصحة والمرض</td><td>25</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="orn"><div class="orn-line"><div class="orn-dia"></div></div></div>
+
+<!-- ======== CONTENT ======== -->
+<div class="carea">
+
+<!-- PAGE 2 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">١</span>الفيزيولوجيا Physiology</div></div>
+<div class="card-b">
+<div class="ibox hl">
+<p>إن القدرة على فهم المرض، وتصميم خطة علاجية منطقية وفعالة، لا تأتي إلا من خلال المعرفة الجيدة بالبنية والوظائف الطبيعية للجسم، والطرق التي يمكن أن تضطرب فيها تلك الوظائف.</p>
+</div>
+<p>بالإضافة إلى ذلك، فإن العلاقة بين المرض والفيزيولوجيا المرضية هي علاقة تبادلية طبعاً.</p>
+<p>لذلك، فمن الضروري أن نفهم البنية والوظيفة الطبيعية للجسم، وكيفية اضطرابهما، وأن نسقط هذه المعرفة على الأمراض.</p>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">📖</span>1. تعريف الفيزيولوجيا</div></div>
+<div class="card-b">
+<p>علم وظائف الأعضاء physiology، هو أحد فروع علم الحياة Biology يهدف إلى دراسة العوامل الفيزيائية والكيميائية المسؤولة عن أصل الحياة وتطورها وتقدمها.</p>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">❓</span>2. على أي أساس تقسم؟</div></div>
+<div class="card-b">
+<p>بما أنّ لكل نوع من الأحياء خواصه الوظيفية لذلك تقسم الفيزيولوجيا حسب موضوع دراستها إلى الفيزيولوجيا الفيروسية والنباتية والجرثومية،... والفيزيولوجيا التي تهمنا هي الفيزيولوجيا البشرية.</p>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">🔬</span>3. الأسئلة التي تجاوب عليها</div></div>
+<div class="card-b">
+<p>يحاول الباحثون في مجالات علم وظائف الأعضاء الإجابة على جملة من الأسئلة أهمها:</p>
+<ul>
+<li><strong>ماذا يحدث</strong> في العضوية الحية.</li>
+<li><strong>آلية حدوث</strong> ذلك والهدف من حدوثه.</li>
+<li>إضافة إلى <strong>دراسة العوامل</strong> التي تؤثر على سرعة جريان ما يحدث، وعلى طبيعة المنتج النهائي لما يحدث.</li>
+</ul>
+<div class="cgrid" style="margin-top:16px">
+<div class="citem"><h4>process :العمليات</h4><p>العمليات التي تسير بها<br>how?</p></div>
+<div class="citem"><h4>function :الوظائف</h4><p>الوظائف التي تعطيها الخلايا<br>why?</p></div>
+</div>
+<div class="ibox hl" style="margin-top:12px">
+<p>تهتم الفيزيولوجيا البشرية بدراسة الخصائص والآليات التي تجعل من الإنسان كائناً حياً. ينمو ويتطور، يحيا كفرد ويتكاثر ليبقى كنوع، لكن دراستها ضخمة فندرس medical physiology بدلا منها</p>
+</div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 3 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">📋</span>4. أنواع الفيزيولوجيا</div></div>
+<div class="card-b">
+<div class="dtw"><table class="dt">
+<thead><tr><th>النوع</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td><strong>الفيزيولوجيا البشرية</strong></td><td>تهتم بدراسة الخصائص والآليات التي تجعل الإنسان كائناً حياً ينمو ويتطور، يحيا كفرد ويتكاثر ليبقى كنوع.</td></tr>
+<tr><td><strong>الفيزيولوجيا الطبية</strong></td><td>تهتم بدراسة نتائج هذه القوانين الفيزيائية والكيميائية، لنعرف إذا كانت ضمن الحدود الطبيعية أو المضطربة.(Medical Physiology) اذ لا نعود لأصل القانون وبرهانه</td></tr>
+<tr><td><strong>الفيزيولوجيا السريرية</strong></td><td>تهتم بدراسة المهارات السريرية.</td></tr>
+<tr><td><strong>الفيزيولوجيا المرضية</strong></td><td>تهتم بدراسة تغيرات الوظائف الميكانيكية والفيزيائية والكيميائية الحيوية الطبيعية التي تحدث إما بسبب مرض أو نتيجة لمتلازمة غير طبيعية، وهنالك عدة امثلة.</td></tr>
+</tbody>
+</table></div>
+
+<div class="ibox" style="margin-top:14px">
+<div class="ibox-t">🔎 أمثلة عن الفيزيولوجيا المرضية</div>
+<div class="cgrid">
+<div class="citem"><h4>انسداد شريان</h4><p>يؤثر على عضو ← يؤثر على جهاز ثم باقي الأجهزة ← ثم على العضوية</p></div>
+<div class="citem"><h4>شوارد H+</h4><p>زيادة (حماض) ← سبات<br>نقصان (قلاء) ← تكزز</p></div>
+</div>
+<div class="ninfo" style="margin-top:10px"><h5>نقص الحديد</h5><p>نقص السيتوكروم ← يؤثر على الاستقلاب ← ينعكس تأثيره على الخلية ككل</p></div>
+</div>
+
+<div class="ibox hl" style="margin-top:14px">
+<div class="ibox-t">من شرح المحاضرة</div>
+<p>الفيزيولوجيا: هي علم الغريزة الذي يعرف بأنه علم البقاء على قيد الحياة كفرد أو نوع وهو يدرس الخصائص الفيزيائية والكيميائية للكائن.</p>
+<p style="margin-top:8px"><strong>الفرد هو اجتماع العوامل:</strong></p>
+<p>الفيزيولوجية Physiology, النفسية Psychology والاجتماعية Sociology</p>
+</div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 4 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">٢</span>مستويات التعضي والتكامل الوظيفي</div></div>
+<div class="card-b">
+<p>تتناول العلوم الفيزيولوجية بالدراسة مستويات التعضي الحيوي للكائنات الحية، فأي تغير بأي مستوى سينعكس على كل المستويات في حالة الصحة والمرض:</p>
+
+<div class="ninfo" style="margin-top:14px"><h5>المستوى الأول: الكيميائي</h5>
+<ul>
+<li><strong>الكهارل:</strong> دقائق تحمل شحنة كهربائية موجودة بحالة مذابة (صوديوم Na+، هدروجين H+، كلور Cl-، بوتاسيوم K+).</li>
+<li><strong>الذرات</strong> (أوكسجين O وهيدروجين H وكربون C ونتروجين N وغيرها): التي ترتبط لتشكيل جزيئات صغيرة غير عضوية (ماء وأملاح مثل NaCl) وعضوية (سكريات بسيطة، حموض أمينية، حموض دسمة، كحول، نكليوتيدات).</li>
+<li><strong>الجزيئات الكبيرة:</strong> الناتجة عن ارتباط الجزيئات السابقة (سكريات ودسم وبروتينات وحموض نووية).</li>
+</ul></div>
+
+<div class="ninfo"><h5>المستوى الثاني: الخلوي</h5>
+<p>يشمل إضافة للعناصر السابقة:</p>
+<ol>
+<li>جزيئات كبيرة معقدة: بروتينات شحمية وDNA والغشاء البلازمي والصبغيات.</li>
+<li>عضيات (المتقدرات، جهاز غولجي، الشبكة السيتوبلاسمية الداخلية، الليزوزومات..).</li>
+<li>وبنى خاصة بكل نوع من الخلايا تقوم بوظائف مختلفة وتحقق مجتمعة حياة الخلية.</li>
+</ol>
+<p>تختلف الخلايا بالشكل والوظيفة والخصائص.</p></div>
+
+<div class="ninfo"><h5>المستوى الثالث: النسيجي</h5>
+<p>مجموعة الخلايا المتماثلة بالشكل والوظيفة، ولكل نسيج وظيفته الخاصة (النسيج العضلي، النسيج العصبي، النسيج الظهاري..)</p></div>
+
+<div class="ninfo"><h5>المستوى الرابع: العضوي</h5>
+<p>اجتماع نسيجين أو أكثر لتشكيل عضو ذات وظيفة محددة (القلب، المعدة، الطحال..)</p></div>
+
+<div class="ninfo"><h5>المستوى الخامس: الجهازي</h5>
+<p>يتألف الجهاز من مجموعة النسج والأعضاء التي تقوم بوظائف متفاعلة متكاملة تخدم فعالية حيوية ضرورية لبقيا الإنسان (جهاز الدوران، الجهاز الحركي، ...).</p></div>
+
+<div class="ninfo"><h5>المستوى السادس: العضوية أو الكائن ككل</h5>
+<p>عمل مختلف الأجهزة بشكل متفاعل ومتكامل لتحقق نمو وتطور الكائن الحي كفرد ونوع</p></div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 5 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">🫀</span>أجهزة جسم الإنسان</div></div>
+<div class="card-b">
+<p>يشمل جسم الإنسان أحد عشر جهازاً:</p>
+<div class="sgrid">
+<div class="scard"><h4>جهاز الحماية الخارجي</h4><p>الجلد وملحقاته (شعر، أظافر، غدد عرقية) الذي يفصل بين بيئتي الجسم الداخلية والخارجية.</p></div>
+<div class="scard"><h4>الهيكلي</h4><p>(العظام، الغضاريف، المفاصل والأربطة). ويمكن أن يجمع الهيكل مع العضلات ليشكلا الجهاز الحركي.</p></div>
+<div class="scard"><h4>الجهاز العضلي</h4><p>العضلات.</p></div>
+<div class="scard"><h4>الجهاز العصبي</h4><p>الدماغ، النخاع الشوكي، الأعصاب، أعضاء الحس.</p></div>
+<div class="scard"><h4>جهاز الدوران</h4><p>القلب، الأوعية الدموية، الدم.</p></div>
+<div class="scard"><h4>الجهاز المناعي</h4><p>العقد والأوعية اللمفاوية، الطحال، التيموس.</p></div>
+<div class="scard"><h4>جهاز التنفس</h4><p>الرئتين والطرق التنفسية.</p></div>
+<div class="scard"><h4>جهاز الهضم</h4><p>الفم، المريء، المعدة، الأمعاء، الغدد الملحقة (اللعابية، الكبد، البنكرياس)</p></div>
+<div class="scard"><h4>جهاز البول</h4><p>الكليتان، الحالبان، المثانة، الإحليل.</p></div>
+<div class="scard"><h4>الجهاز الغدي</h4><p>النخامى، الدرق، الكظر ...</p></div>
+<div class="scard"><h4>جهاز التكاثر</h4><p>الخصيتان، المبيضان، مع الأعضاء التناسلية الاخرى.</p></div>
+</div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 6 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">⚡</span>ملاحظات هامة</div></div>
+<div class="card-b">
+<div class="cgrid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="citem"><p>الكائن الحي كلٌّ متكامل قادر على اكتشاف المتغيرات البيئية الداخلية والخارجية والاستجابة نحوهما استجابة ملائمة تخدم بقاءه.</p></div>
+<div class="citem"><p>يعيش الإنسان ضمن مجتمعه العام ويتفاعل معه، ويشكل البشر جزء من مجتمع الكائنات الحية كلها، انتهاءً بالمحيط الحيوي للحياة ككلّ.</p></div>
+<div class="citem"><p>إن التكامل في الأداء على المستوى الأفقي أو المستوى العمودي هو شرط استمرار حياة الكائن وتطوره وبقائه كفرد وكنوع ضمن بيئة تواجده.</p></div>
+</div>
+<div class="ibox imp" style="margin-top:14px"><p>وحدوث أي اضطراب في أي مستوى سينعكس على بقية المستويات وقد يؤدي لموت الكائن الحي.</p></div>
+<ul style="margin-top:14px">
+<li>إن المعنى العام لهذا الكلام هو التكامل بين الصحة والمرض.</li>
+<li>الكائن الحي ليس مجرد تجميع أجهزة وإنما تضافر هذه الأجهزة وتعاطيها مع المدخلات والمتغيرات في البيئتين الداخلية والخارجية.</li>
+<li>الكائن الحي ليس معزولا بل يؤثر ويتأثر بالبيئات المحيطة به.</li>
+<li>هناك تكامل على مختلف مستويات التعضي بما يخدم الاستتباب على مستوى الكائن الحي ككل.</li>
+<li>كل جهاز من أجهزة الجسم له مهمة مقسمة الى وظائف محددة جميعها تقوم بخدمة حياة الكائن.</li>
+</ul>
+<div class="ibox" style="margin-top:14px">
+<div class="ibox-t">📁 من الأرشيف</div>
+<ul>
+<li><strong>المستوى الأفقي</strong> هو على مستوى الخلية مثلاً كالعضيات المختلفة، أما <strong>المستوى العمودي</strong> فمثلاً أذى في خلية يؤثر على النسيج الواقع فيها ثمّ العضو وباقي الأعضاء في الجسم ككل.</li>
+<li>الفيزيولوجيا تتعامل مع جسم الإنسان بديناميكيته بعيداً عن الثبات Static.</li>
+<li>وظيفة الجهاز القلبي الوعائي تأمين ما تحتاجه النسج من أكسجين ومغذيات وتخليصه من الفضلات وفق حاجاتها المتغيرة.</li>
+<li>الأوردة لها وظيفتان: تعيد الدم من أنحاء الجسم إلى القلب، وتعمل كمستودع له (%64 من الدم في الأوردة).</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 7 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">💔</span>احتشاء العضلة القلبية Myocardial Infarction</div></div>
+<div class="card-b">
+<div class="flow">
+<div class="fstep">انسداد وعاء شعري في القلب</div><div class="farr"></div>
+<div class="fstep">نقص كمية الدم الواصل لعضلة القلب</div><div class="farr"></div>
+<div class="fstep">تتراجع قدرة المتقدرات على إنتاج الطاقة</div><div class="farr"></div>
+<div class="fstep">تنقص قوة تقلص القلب وتقل كمية الدم التي يدفعها</div><div class="farr"></div>
+<div class="fstep">لا يصل للنسج ما تحتاجه من غذيات فتعاني الأجهزة والأعضاء</div>
+</div>
+<div class="ibox" style="margin-top:18px">
+<div class="ibox-t">📝 ملاحظات</div>
+<ul>
+<li>عندما تنقص كمية الدم التي يدفعها القلب تنقبض الأوعية لتحافظ على ضغط ملائم لإيصال الدم المتوفر إلى النسج لتأمين احتياجاته.</li>
+<li>قد يكون النقص خطيراً لدرجة تنفجر فيها الجسيمات الحالة للعضلة القلبية ناقصة التروية مما يؤدي إلى تخربها وتراجع أكبر في وظيفة العضلة القلبية ما قد يهدد حياة الكائن.</li>
+<li>إذا نجحنا في تحسين الجريان وإيصال الأوكسجين قبل تنخر الخلايا تتحسن وظيفة المتقدرات، فيستعيد القلب قلوصيته ويصبح نتاجه ملائماً لحاجات الجسم.</li>
+<li>قصور القلب لا يعني توقف عمل القلب بل أنه يمكننا القيام والمشي والوقوف لكن لا يمكننا القيام بعمل يحتاج جهد.</li>
+<li>في المراحل الأخيرة يصبح من غير الممكن القيام حتى بالمهام الصغيرة.</li>
+</ul>
+</div>
+<div class="ibox imp" style="margin-top:10px"><p><strong>من المدرج:</strong> احتشاء العضلة القلبية يعتبر من دارات التلقيم الراجع الايجابي (حلقة معيبة).</p></div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 8 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">٣</span>علاقة الفيزيولوجيا بالعلوم الأخرى (أرشيف)</div></div>
+<div class="card-b">
+<ul>
+<li>الفيزيولوجيا علم وظائف الأعضاء يغطي بالدراسة مستويات عديدة من التعضي حتى الكائن ككل.</li>
+<li>تدرس كافة مظاهر الحياة التي تحدث على هذه المستويات موضحة: آلياتها وأهدافها ودارات تكاملها.</li>
+</ul>
+<p style="margin-top:10px">هي علم تكاملي يتداخل مع الكثير من العلوم الاخرى كـ:</p>
+<div class="cgrid" style="margin-top:14px">
+<div class="citem"><h4>الكيمياء والبيولوجيا الجزيئية وبيولوجيا الخلية</h4><p>التي تدرس المستويات الأولى في التعضي (حتى النسيج).</p></div>
+<div class="citem"><h4>علم النفس والاجتماع وحتى علوم البيئة</h4><p>التي تدرس حياة الكائن ضمن بيئته والعلاقات المتبادلة بينهما.</p></div>
+</div>
+<div class="ibox" style="margin-top:14px">
+<p>هناك تداخل من نوع آخر مع العلوم الطبية التي تدرس نفس المستويات لكن من وجهة نظر شكلية ولا بد منها لفهم وظائف الأعضاء، وهي علم التشريح والنسج والخلية وعلم أشكال العضيات الخلوية وعلم أشكال الجزيئات: <strong>فالبنية والوظيفة مرتبطان (الشكل يخدم الوظيفة والوظيفة تفرض الشكل)</strong>.</p>
+</div>
+<p style="margin-top:10px">يتطلب علم الفيزيولوجيا معرفة واسعة في العلوم الأخرى كالتشريح والأنسجة والكيمياء ودقة في التعبير للإحاطة بالأشكال التشريحية والمضامين الوظيفية.</p>
+<div class="ibox hl" style="margin-top:14px">
+<div class="ibox-t">مثال على تداخل الفيزيولوجيا بالعلوم الأخرى</div>
+<ul>
+<li>القلب يعمل كمضخة لأنه نسيجياً يتألف من ألياف عضلية (جدار عضلي سميك).</li>
+<li>ويملك نظمه الخاص لأنه يحوي جملة ذاتية خاصة به.</li>
+<li>ويمر الدم عبر أجوافه باتجاه واحد لأن بنية أجوافه ووجود الدسامات تسمح بذلك.</li>
+<li>أي لا يمكننا أن نعرف كيف يعمل القلب كمضخة وما العوامل المؤثرة في الضخ ما لم نعرف بنيته التشريحية والنسيجية، وكذلك الأمر بالنسبة لجميع الأعضاء والأجهزة في الجسم.</li>
+</ul>
+</div>
+<div class="ibox imp" style="margin-top:10px"><p><strong>فكرة سابقة لطيفة:</strong> هنالك تكامل بين العلوم المورفولوجية والفيزيولوجية حيث لا يمكن الإحاطة بوظيفة عضو دون معرفة شكله.</p></div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 9 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">📌</span>تذكرة</div></div>
+<div class="card-b">
+<div class="cgrid">
+<div class="citem" style="text-align:right"><h4>المتغيرات الخارجية</h4>
+<ul><li>فيزيائية (حرارة، ضوء، حركة، صوت، إشعاع).</li><li>بيولوجية (أحياء دقيقة وطفيليات).</li><li>بيئية (نفسية واجتماعية).</li><li>كيميائية (طعام، أوكسجين، عقاقير).</li></ul>
+</div>
+<div class="citem" style="text-align:right"><h4>المتغيرات الداخلية</h4>
+<ul><li>درجة الحموضة، كمية السوائل والكهارل، والاستقلاب والاستتباب</li><li>ويقوم جهاز الدم والدوران بإرساء التوازن الداخلي.</li><li>دور الكلية في صون التركيب الكيميائي للبيئة الداخلية.</li><li>والجهازان العصبي والغدي أجهزة مراقبة وضبط وتحكم.</li></ul>
+</div>
+</div>
+<p style="margin-top:10px">ويتفاعل الإنسان مع المتغيرات الخارجية عن طريق أجهزة التماس (الجلد والهضم والتنفس وأعضاء الحواس).</p>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">٤</span>الخلية كوحدة حية في الجسم</div></div>
+<div class="card-b">
+<div class="dtw"><table class="dt"><tbody>
+<tr><td style="text-align:right"><strong>تعريفها</strong></td><td style="text-align:right">الخلية هي الوحدة الأساسية للحياة في الكائن الحي، ومظهر الحياة فيها هو الفعالية الاستقلابية (بناء وهدم). (منذكر من البيو "احلى مادة بالطب" انها اصغر وحدة وظيفية قادرة على الحياة)</td></tr>
+<tr><td style="text-align:right"><strong>عددها</strong></td><td style="text-align:right">يحوي جسم الانسان تريليونات الخلايا التي تختلف بالشكل والوظيفة والحجم.</td></tr>
+<tr><td style="text-align:right"><strong>بماذا تشترك؟</strong></td><td style="text-align:right">تشترك ب: امتلاك بنى أساسية متشابهة في تركيبها وبالقيام بالفعالية الاستقلابية Metabolism من هدم Catabolism وبناء Anabolism.</td></tr>
+<tr><td style="text-align:right"><strong>كيف تستمر الخلية بالبقاء؟</strong></td><td style="text-align:right">كي تستمر الخلية يجب: 1) تأمين مصدر مستمر من الطاقة. 2) التخلص من الفضلات.</td></tr>
+</tbody></table></div>
+
+<div class="cgrid" style="margin-top:18px">
+<div class="citem"><h4>البناء Anabolism</h4><p>العمليات التي تحدث في خلايا الجسم وتهدف إلى بناء مواد عضوية جديدة تسهم في تجديد مكونات الخلية أو النمو أو إنتاج مواد معدة للإفراز خارج الخلية كالمواد المخاطية والأنزيمات والهرمونات وغيرها.</p></div>
+<div class="citem"><h4>الهدم Catabolism</h4><p>أكسدة المواد العضوية لاستخلاص الطاقة الكامنة في روابطها الكيميائية ومن ثم إنتاج الطاقة اللازمة لحياة الكائن الحي.</p></div>
+</div>
+</div>
+</div>
+
+<div class="ebtn" onclick="tog(this)">+</div>
+<div class="exc">
+
+<!-- PAGE 10 -->
+<div class="card">
+<div class="card-h"><div class="card-t"><span class="ic">🔄</span>الهدم والبناء - تابع</div></div>
+<div class="card-b">
+<div class="ibox">
+<p>الهدم والبناء يحدثان بشكل متزامن مع غلبة:</p>
+<ol>
+<li>عمليات البناء أثناء النمو (الطفولة).</li>
+<li>عمليات الهدم أثناء الشيخوخة.</li>
+<li>وبين الطفولة والشيخوخة تكون هناك حالة توازن.</li>
+</ol>
+</div>
+<p style="margin-top:10px">عند أي خلل في نظام هذه التفاعلات تصبح الخلية الحية عاجزة عن الحفاظ على نظامها، بالتالي تفقد الحياة وتموت.</p>
+<div class="ibox hl" style="margin-top:12px">
+<p>إن الخلية الحية أينما كانت وكيفما كانت فعاليتها، فإنها تحتاج إلى طاقة تستعملها وتخزنها على شكل ATP وتحصل عليها من أكسدة السكريات والدسم والبروتين باستخدام الأوكسجين والغذاء وينتج عن ذلك ثاني أكسيد الكربون وفضلات.</p>
+</div>
+<div class="cgrid" style="margin-top:18px;grid-template-columns:1fr 1fr 1fr">
+<div class="citem"><p>الكائن وحيد الخلية يأخذ احتياجاته مباشرة من الوسط المحيط (البيئة الخارجية) ويطرح فيها فضلاته.</p></div>
+<div class="citem"><p>الخلايا في جسم الإنسان تأخذ ما تحتاجه من السائل المحيط بها وتطرح فيه فضلاتها التي يجب التخلص منها.</p></div>
+<div class="citem"><p>وهذا السائل بدوره يتبادل عبر الشعريات مع الدم الذي يشكل وسط الارتباط الخلطي في الجسم.</p></div>
+</div>
+<div class="ibox" style="margin-top:14px">
+<p><strong>أي بالنسبة لجسم الإنسان توجد بيئتان:</strong></p>
+<div class="cgrid" style="margin-top:8px">
+<div class="citem"><h4>خارجية</h4><p>تحيط بجسمه يتفاعل معها.</p></div>
+<div class="citem"><h4>وداخلية</h4><p>تحيط بخلاياه.</p></div>
+</div>
+</div>
+</div>
+</div>
+
+</div></div></div></div></div></div></div></div></div></div>
+
+</div><!-- carea -->
+
+<!-- FOOTER -->
+<div class="orn" style="margin-top:40px"><div class="orn-line"><div class="orn-dia"></div></div></div>
+<div style="text-align:center;padding:30px 20px 50px;position:relative;z-index:1">
+<div class="hero-team" style="font-size:28px;margin-bottom:10px">ANDROGEN TEAM</div>
+<p style="color:var(--g6);font-size:16px;font-style:italic;margin-bottom:8px">Edited by Dr. Ali Maihoub</p>
+<p style="color:var(--tm);font-size:13px">الفيزيولوجيا 1 — المحاضرة الأولى — الصفحات 1-10</p>
+</div>
+
+<button class="sctop" id="sctop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function tog(b){var c=b.nextElementSibling;if(c&&c.classList.contains('exc')){c.classList.toggle('show');b.classList.toggle('active')}}
+window.addEventListener('scroll',function(){
+var st=document.documentElement.scrollTop,sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+document.getElementById('pbar').style.height=(st/sh*100)+'%';
+document.getElementById('sctop').classList.toggle('vis',st>500);
+});
+
+// ===== FALLING STARS =====
+(function(){
+var c=document.getElementById('stars-canvas'),ctx=c.getContext('2d');
+var stars=[],MAX=150;
+function resize(){c.width=window.innerWidth;c.height=window.innerHeight}
+window.addEventListener('resize',resize);resize();
+function Star(){
+this.x=Math.random()*c.width;
+this.y=Math.random()*c.height-c.height;
+this.size=Math.random()*2.5+0.5;
+this.speed=Math.random()*1.5+0.3;
+this.opacity=Math.random()*0.7+0.3;
+this.drift=Math.random()*0.5-0.25;
+this.twinkleSpeed=Math.random()*0.02+0.005;
+this.twinklePhase=Math.random()*Math.PI*2;
+this.color=Math.random()>0.6?'rgba(212,175,55,':'rgba(200,200,220,';
+}
+for(var i=0;i<MAX;i++)stars.push(new Star());
+function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+for(var i=0;i<stars.length;i++){
+var s=stars[i];
+s.y+=s.speed;s.x+=s.drift;
+s.twinklePhase+=s.twinkleSpeed;
+var twinkle=Math.sin(s.twinklePhase)*0.3+0.7;
+var op=s.opacity*twinkle;
+ctx.beginPath();
+var grad=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.size*3);
+grad.addColorStop(0,s.color+op+')');
+grad.addColorStop(1,s.color+'0)');
+ctx.fillStyle=grad;
+ctx.arc(s.x,s.y,s.size*3,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.fillStyle=s.color+op+')';
+ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();
+if(s.speed>1){ctx.beginPath();ctx.strokeStyle=s.color+(op*0.3)+')';ctx.lineWidth=s.size*0.5;ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.drift*3,s.y-s.speed*6);ctx.stroke()}
+if(s.y>c.height+10||s.x<-10||s.x>c.width+10){stars[i]=new Star();stars[i].y=-10}
+}
+requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
